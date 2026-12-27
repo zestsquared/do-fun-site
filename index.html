@@ -1,25 +1,24 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Praxis am St. Anna Platz | Zahnarzt im Lehel</title>
-  <meta name="description" content="Zahnarztpraxis am St. Anna Platz in München-Lehel: ästhetischer Zahnersatz, Frontzahnaufbau, Bleaching, Prophylaxe, Angstbehandlung und mehr." />
+  <title>CSS Lab — a CSS demonstration page</title>
+  <meta name="description" content="An interactive demonstration of modern CSS: flexbox, grid, the box model, typography, color, effects and motion." />
   <style>
     :root {
-      --navy: #102b34;
-      --teal: #0f5f68;
-      --teal-dark: #0a454d;
-      --mint: #e8f2ee;
-      --cream: #f7f3ea;
-      --paper: #ffffff;
-      --ink: #16262b;
-      --muted: #566b70;
-      --line: rgba(16, 43, 52, 0.12);
-      --accent: #d96f4b;
-      --accent-dark: #b95636;
-      --radius: 20px;
-      --shadow: 0 18px 50px rgba(16, 43, 52, 0.1);
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --ink: #14202b;
+      --muted: #5b6b70;
+      --brand: #0d5c63;
+      --brand-dark: #094148;
+      --accent: #e4573d;
+      --accent-2: #f2b544;
+      --violet: #6b4ea8;
+      --line: rgba(20, 32, 43, 0.12);
+      --shadow: 0 18px 50px rgba(20, 32, 43, 0.1);
+      --radius: 22px;
       --wrap: min(1120px, calc(100% - 2.5rem));
     }
 
@@ -34,7 +33,7 @@
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--paper);
+      background: var(--bg);
       font: 16px/1.65 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -67,7 +66,7 @@
       z-index: 200;
       padding: 0.75rem 1rem;
       border-radius: 0 0 10px 0;
-      background: var(--navy);
+      background: var(--brand-dark);
       color: #fff;
       font-weight: 700;
       text-decoration: none;
@@ -77,46 +76,12 @@
       left: 0;
     }
 
-    .eyebrow {
-      margin: 0 0 0.75rem;
-      color: var(--teal);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    h1,
-    h2,
-    h3 {
-      margin: 0;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-    }
-
-    h1 {
-      max-width: 12ch;
-      font-size: clamp(2.35rem, 5vw, 4.2rem);
-    }
-
-    h2 {
-      font-size: clamp(1.9rem, 3.4vw, 3rem);
-    }
-
-    h3 {
-      font-size: 1.15rem;
-    }
-
-    p {
-      margin: 0 0 1rem;
-    }
-
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
       border-bottom: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
     }
 
@@ -124,66 +89,66 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       width: var(--wrap);
-      min-height: 78px;
+      min-height: 74px;
       margin-inline: auto;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
+      gap: 0.65rem;
       flex: 0 0 auto;
+      color: var(--brand-dark);
+      font-weight: 800;
+      letter-spacing: -0.02em;
       text-decoration: none;
     }
 
-    .brand img {
-      width: 190px;
-      height: auto;
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand), var(--accent-2));
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
     }
 
     .primary-nav {
       display: flex;
       align-items: center;
-      gap: 1.4rem;
+      gap: 1.1rem;
       margin-left: auto;
     }
 
     .primary-nav a {
-      color: var(--navy);
-      font-size: 0.95rem;
+      color: var(--ink);
+      font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
     }
 
     .primary-nav a:hover {
-      color: var(--teal);
-    }
-
-    .header-cta {
-      flex: 0 0 auto;
-      padding: 0.65rem 1rem;
-      border-radius: 999px;
-      background: var(--teal);
-      color: #fff;
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .header-cta:hover {
-      background: var(--teal-dark);
+      color: var(--brand);
     }
 
     .nav-toggle {
       display: none;
       margin-left: auto;
-      padding: 0.6rem 0.9rem;
+      padding: 0.55rem 0.8rem;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: #fff;
-      color: var(--navy);
+      color: var(--ink);
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
@@ -191,26 +156,45 @@
 
     .hero {
       padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(3rem, 6vw, 6rem);
+      color: #fff;
       background:
-        radial-gradient(900px 500px at 88% 0%, rgba(217, 111, 75, 0.12), transparent 60%),
-        var(--cream);
+        radial-gradient(800px 500px at 85% 10%, rgba(228, 87, 61, 0.28), transparent 60%),
+        radial-gradient(700px 500px at 10% 90%, rgba(242, 181, 68, 0.18), transparent 60%),
+        var(--brand-dark);
+      overflow: hidden;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: clamp(2rem, 5vw, 4.5rem);
+      gap: clamp(2rem, 5vw, 4rem);
       align-items: center;
     }
 
     .hero h1 {
-      margin-bottom: 1.25rem;
-      color: var(--navy);
+      max-width: 12ch;
+      margin: 0 0 1rem;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.7rem;
+      color: var(--brand);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow {
+      color: #f2b544;
     }
 
     .lead {
-      max-width: 42ch;
-      color: var(--muted);
+      max-width: 44ch;
+      color: #d9e6e3;
       font-size: 1.08rem;
     }
 
@@ -218,22 +202,22 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.8rem;
-      margin: 1.75rem 0 1.5rem;
+      margin: 1.6rem 0 1.4rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 0.8rem 1.25rem;
+      min-height: 46px;
+      padding: 0.78rem 1.2rem;
       border: 1px solid transparent;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+      transition: transform 120ms ease, background 120ms ease, color 120ms ease, border-color 120ms ease;
     }
 
     .btn:hover {
@@ -246,80 +230,154 @@
     }
 
     .btn-primary:hover {
-      background: var(--accent-dark);
+      background: #c94a31;
     }
 
     .btn-ghost {
-      border-color: rgba(16, 43, 52, 0.18);
+      border-color: rgba(255, 255, 255, 0.32);
       background: transparent;
-      color: var(--navy);
+      color: #fff;
     }
 
     .btn-ghost:hover {
-      border-color: var(--teal);
-      background: rgba(15, 95, 104, 0.06);
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .hero-points {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem 1.2rem;
+      gap: 0.55rem 1.1rem;
       margin: 0;
       padding: 0;
       list-style: none;
-      color: var(--muted);
+      color: #cfe0dc;
       font-size: 0.92rem;
     }
 
     .hero-points li {
       position: relative;
-      padding-left: 1.1rem;
+      padding-left: 1rem;
     }
 
     .hero-points li::before {
       content: "";
       position: absolute;
-      top: 0.65em;
+      top: 0.62em;
       left: 0;
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--teal);
+      background: var(--accent-2);
     }
 
-    .hero-media {
+    .hero-stage {
       position: relative;
-    }
-
-    .hero-media img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-card {
-      position: absolute;
-      right: -1rem;
-      bottom: -1.5rem;
       display: grid;
-      gap: 0.15rem;
-      padding: 1rem 1.2rem;
-      border-radius: 16px;
-      background: var(--navy);
-      color: #fff;
-      box-shadow: var(--shadow);
+      place-items: center;
+      min-height: 400px;
     }
 
-    .hero-card strong {
-      font-size: 1.2rem;
-      line-height: 1.2;
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      width: min(420px, 90%);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 50%;
+      animation: spin-slow 24s linear infinite;
     }
 
-    .hero-card span {
-      color: #b9d6d2;
-      font-size: 0.82rem;
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      width: min(320px, 75%);
+      aspect-ratio: 1;
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: spin-slow 18s linear infinite reverse;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.9;
+    }
+
+    .orb-one {
+      width: 220px;
+      height: 220px;
+      top: 8%;
+      left: 4%;
+      background: radial-gradient(circle at 35% 30%, #f2b544, transparent 62%), #1b6f78;
+      box-shadow: 0 0 60px rgba(242, 181, 68, 0.35);
+      animation: float 9s ease-in-out infinite;
+    }
+
+    .orb-two {
+      width: 170px;
+      height: 170px;
+      right: 6%;
+      bottom: 10%;
+      background: radial-gradient(circle at 65% 35%, #ffffff, transparent 58%), #b84632;
+      box-shadow: 0 0 50px rgba(228, 87, 61, 0.35);
+      animation: float 11s ease-in-out infinite reverse;
+    }
+
+    .glass-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 330px);
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    .glass-kicker {
+      margin: 0 0 0.4rem;
+      color: #f2b544;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .glass-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .glass-text {
+      margin: 0;
+      color: #dbe8e5;
+      font-size: 0.94rem;
+    }
+
+    .glass-track {
+      display: flex;
+      gap: 0.35rem;
+      margin-top: 1.1rem;
+    }
+
+    .glass-track span {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .glass-track span:nth-child(2) {
+      background: var(--accent);
+    }
+
+    .glass-track span:nth-child(3) {
+      background: var(--accent-2);
     }
 
     .section {
@@ -327,12 +385,17 @@
     }
 
     .section--alt {
-      background: var(--mint);
+      background: #ece7db;
+    }
+
+    .section--dark {
+      color: #fff;
+      background: var(--brand-dark);
     }
 
     .section-head {
-      max-width: 720px;
-      margin-bottom: 2.5rem;
+      max-width: 760px;
+      margin-bottom: 2rem;
     }
 
     .section-head p:last-child {
@@ -340,293 +403,632 @@
       color: var(--muted);
     }
 
-    .service-grid {
+    .section--dark .section-head p:last-child {
+      color: #c8d8d5;
+    }
+
+    .demo-panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem 1.4rem;
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--line);
+      background: #fbf9f4;
+    }
+
+    .control {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .control-label {
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .chip {
+      padding: 0.38rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .chip.is-active {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .flex-stage {
+      display: flex;
+      flex-direction: var(--flex-dir, row);
+      justify-content: var(--flex-justify, flex-start);
+      align-items: var(--flex-align, center);
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      min-height: 250px;
+      padding: 1.4rem;
+      background:
+        linear-gradient(90deg, rgba(13, 92, 99, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(0deg, rgba(13, 92, 99, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+        #fbf9f4;
+      transition: flex-direction 200ms ease, justify-content 200ms ease, align-items 200ms ease;
+    }
+
+    .flex-item {
+      display: grid;
+      place-items: center;
+      flex: 0 1 110px;
+      min-height: 92px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(13, 92, 99, 0.18);
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .flex-item:nth-child(2) {
+      background: var(--accent);
+    }
+
+    .flex-item:nth-child(3) {
+      background: var(--accent-2);
+      color: #2b2110;
+    }
+
+    .flex-item:nth-child(4) {
+      background: var(--violet);
+    }
+
+    .flex-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .code {
+      margin: 0;
+      padding: 0.9rem 1.1rem;
+      border-top: 1px solid var(--line);
+      background: #102028;
+      color: #d8e6e3;
+      font: 0.82rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+    }
+
+    .grid-stage {
+      display: grid;
+      gap: 0.8rem;
+      padding: 1.4rem;
+      background: #fbf9f4;
+      grid-template-columns: repeat(var(--grid-cols, 3), minmax(0, 1fr));
+    }
+
+    .grid-stage[data-cols="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-stage[data-cols="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-stage[data-cols="4"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .grid-stage[data-cols="auto"] {
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .grid-item {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0d5c63, #0a454d);
+      color: #fff;
+      font-weight: 800;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .grid-item:nth-child(2) {
+      background: linear-gradient(135deg, #e4573d, #b84632);
+    }
+
+    .grid-item:nth-child(3) {
+      background: linear-gradient(135deg, #f2b544, #d99a22);
+      color: #2b2110;
+    }
+
+    .grid-item:nth-child(4) {
+      background: linear-gradient(135deg, #6b4ea8, #4c3578);
+    }
+
+    .grid-item:nth-child(5) {
+      background: linear-gradient(135deg, #2f7f88, #17565f);
+    }
+
+    .grid-item:nth-child(6) {
+      background: linear-gradient(135deg, #d9b7c6, #b87f96);
+      color: #2b1620;
+    }
+
+    .grid-item:nth-child(7) {
+      background: linear-gradient(135deg, #9db76b, #6f8b3f);
+    }
+
+    .grid-item:nth-child(8) {
+      background: linear-gradient(135deg, #7d8b9b, #52616d);
+    }
+
+    .grid-item:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .box-stage {
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+      padding: 2rem;
+      border-radius: var(--radius);
+      background: #102028;
+    }
+
+    .bm-margin {
+      padding: 2rem;
+      border: 1px dashed rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .bm-border {
+      padding: 1.5rem;
+      border: 10px solid #f2b544;
+      background: #2b4a5a;
+    }
+
+    .bm-padding {
+      padding: 1.5rem;
+      border: 4px dashed #9fd8d2;
+      background: #7fb6b0;
+    }
+
+    .bm-content {
+      padding: 2rem 2.5rem;
+      border-radius: 12px;
+      background: #e8f2ee;
+      color: #102028;
+      text-align: center;
+    }
+
+    .bm-content strong {
+      display: block;
+      font-size: 1.4rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.4rem;
+      margin-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+
+    .style-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .type-demo {
+      padding: 1.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .type-sample {
+      margin: 0;
+    }
+
+    .type-sample--display {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.9;
+      font-weight: 900;
+      letter-spacing: -0.055em;
+    }
+
+    .type-sample--body {
+      max-width: 34ch;
+      margin: 1.25rem 0 0;
+      color: var(--muted);
+    }
+
+    .type-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+    }
+
+    .swatch {
+      min-height: 92px;
+      padding: 0.8rem;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .swatch span {
+      display: block;
+      margin-top: 1.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .gradient-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .gradient-chip {
+      height: 84px;
+      border-radius: 14px;
+      border: 1px solid rgba(20, 32, 43, 0.1);
+    }
+
+    .effect-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
     }
 
-    .service {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
+    .effect-card {
+      position: relative;
+      min-height: 260px;
       padding: 1.5rem;
-      border: 1px solid var(--line);
+      overflow: hidden;
       border-radius: var(--radius);
-      background: var(--paper);
-      box-shadow: 0 8px 24px rgba(16, 43, 52, 0.04);
-    }
-
-    .service__index {
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-    }
-
-    .service h3 {
-      margin: 0;
-    }
-
-    .service p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .fine {
-      margin-top: 1.5rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .praxis-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: clamp(2rem, 5vw, 4.5rem);
-      align-items: start;
-    }
-
-    .praxis-media {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .praxis-media img {
-      width: 100%;
-      object-fit: cover;
-      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
       box-shadow: var(--shadow);
     }
 
-    .praxis-media .wide {
-      grid-column: 1 / -1;
-      aspect-ratio: 16 / 9;
+    .effect-card h3 {
+      margin-bottom: 0.4rem;
     }
 
-    .praxis-media .portrait {
-      aspect-ratio: 3 / 4;
-    }
-
-    .praxis-media .small {
-      aspect-ratio: 4 / 5;
-    }
-
-    .praxis-copy .lead {
-      margin-bottom: 1.5rem;
-    }
-
-    .team {
-      display: grid;
-      gap: 1rem;
-      margin: 1.75rem 0;
-    }
-
-    .team article {
-      padding: 1rem 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .team article:last-child {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .team h3 {
-      margin-bottom: 0.2rem;
-    }
-
-    .team p {
-      margin: 0;
+    .effect-card p {
+      margin-bottom: 0;
       color: var(--muted);
       font-size: 0.94rem;
     }
 
-    blockquote {
-      margin: 1.75rem 0 0;
-      padding-left: 1.15rem;
-      border-left: 3px solid var(--accent);
-      color: var(--navy);
-      font-size: 1.05rem;
-      font-style: italic;
+    .effect-card--glass {
+      border-color: rgba(255, 255, 255, 0.65);
+      background:
+        linear-gradient(135deg, rgba(13, 92, 99, 0.85), rgba(11, 65, 77, 0.9)),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0 8px, transparent 8px 16px);
+      color: #fff;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
     }
 
-    .contact-grid {
+    .effect-card--glass p {
+      color: #d8e6e3;
+    }
+
+    .effect-card--neon {
+      border-color: #00f0ff;
+      background: #08161b;
+      color: #eafffb;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.45), inset 0 0 40px rgba(0, 240, 255, 0.12);
+    }
+
+    .effect-card--neon h3 {
+      color: #fff;
+      text-shadow: 0 0 8px #00f0ff, 0 0 22px rgba(0, 240, 255, 0.8);
+    }
+
+    .effect-card--neon p {
+      color: #b9e9e6;
+    }
+
+    .effect-card--lift {
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .effect-card--lift:hover {
+      transform: translateY(-6px);
+      border-color: rgba(13, 92, 99, 0.35);
+      box-shadow: 0 26px 70px rgba(13, 92, 99, 0.2);
+    }
+
+    .motion-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
     }
 
-    .contact-actions {
+    .motion-demo {
+      display: grid;
+      place-items: center;
+      min-height: 190px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .motion-demo p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 1rem;
+      border: 5px solid rgba(13, 92, 99, 0.18);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .pulse-dot {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 1rem;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.6s ease-out infinite;
+    }
+
+    .bounce {
+      width: 26px;
+      height: 26px;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      background: var(--violet);
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+
+    .gradient-bar {
+      width: 100%;
+      height: 12px;
+      margin-bottom: 1rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand), var(--accent-2), var(--violet), var(--brand));
+      background-size: 300% 100%;
+      animation: gradient-shift 6s linear infinite;
+    }
+
+    .motion-demo .demo-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .motion-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.8rem;
-      margin: 1.5rem 0;
-    }
-
-    .contact-address {
-      margin-top: 1.5rem;
-      color: var(--muted);
-    }
-
-    .hours {
-      padding: 1.75rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--paper);
-      box-shadow: var(--shadow);
-    }
-
-    .hours h3 {
+      gap: 0.7rem;
       margin-bottom: 1rem;
     }
 
-    .hours table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
+    .responsive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
     }
 
-    .hours th,
-    .hours td {
-      padding: 0.6rem 0;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-      vertical-align: top;
+    .responsive-item {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0d5c63, #0a454d);
+      color: #fff;
+      font-weight: 800;
     }
 
-    .hours tr:last-child th,
-    .hours tr:last-child td {
-      border-bottom: 0;
+    .responsive-item:nth-child(2) {
+      background: linear-gradient(135deg, #e4573d, #b84632);
     }
 
-    .hours th {
-      width: 40%;
-      color: var(--muted);
-      font-weight: 600;
+    .responsive-item:nth-child(3) {
+      background: linear-gradient(135deg, #f2b544, #d99a22);
+      color: #2b2110;
+    }
+
+    .responsive-item:nth-child(4) {
+      background: linear-gradient(135deg, #6b4ea8, #4c3578);
     }
 
     .site-footer {
-      padding: 3rem 0 2rem;
-      background: var(--navy);
-      color: #dce8e5;
+      padding: 2.5rem 0 1.5rem;
+      color: #d9e6e3;
+      background: #102028;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
       gap: 2rem;
-      padding-bottom: 2rem;
+      padding-bottom: 1.75rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .site-footer .brand img {
-      width: 190px;
-      margin-bottom: 1rem;
-    }
-
-    .site-footer p {
-      margin-bottom: 0;
-      color: #b9c7c7;
-      font-size: 0.92rem;
+    .footer-brand p {
+      margin: 0.7rem 0 0;
+      color: #a9bcb8;
+      font-size: 0.9rem;
     }
 
     .footer-links {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
       align-items: start;
+      gap: 0.45rem;
     }
 
-    .footer-links a,
-    .footer-links button {
-      padding: 0;
-      border: 0;
-      background: none;
-      color: #dce8e5;
-      font-size: 0.92rem;
-      text-align: left;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .footer-links a:hover,
-    .footer-links button:hover {
-      color: #fff;
-    }
-
-    .legal-section {
-      display: none;
-      padding: 2rem 0 0.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .legal-section.is-open {
-      display: block;
-    }
-
-    .legal-section h2 {
-      margin-bottom: 1rem;
-      color: #fff;
-      font-size: 1.5rem;
-    }
-
-    .legal-section h3 {
-      margin: 1.25rem 0 0.4rem;
-      color: #fff;
-      font-size: 1rem;
-    }
-
-    .legal-section p,
-    .legal-section li {
-      color: #c8d6d3;
+    .footer-links a {
+      color: #d9e6e3;
       font-size: 0.9rem;
+      text-decoration: none;
     }
 
-    .legal-section ul {
-      margin: 0.4rem 0 1rem;
-      padding-left: 1.2rem;
+    .footer-links a:hover {
+      color: #fff;
     }
 
     .copyright {
-      padding-top: 1.5rem;
-      color: #9fb3b0;
+      margin: 1.25rem 0 0;
+      color: #8fa4a1;
       font-size: 0.82rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spin-slow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.6);
+        opacity: 0.9;
+      }
+      70% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(0.6);
+        opacity: 0;
+      }
+    }
+
+    @keyframes bounce {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    @keyframes gradient-shift {
+      to {
+        background-position: 300% 0;
+      }
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-16px);
+      }
+    }
+
+    body.motion-paused *,
+    body.motion-paused *::before,
+    body.motion-paused *::after {
+      animation-play-state: paused !important;
     }
 
     @media (max-width: 900px) {
       .hero-grid,
-      .praxis-grid,
-      .contact-grid,
+      .style-grid,
+      .effect-grid,
       .footer-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero-media {
-        max-width: 34rem;
+      .hero-stage {
+        min-height: 340px;
       }
 
-      .service-grid {
+      .service-grid,
+      .motion-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 760px) {
       .header-inner {
-        min-height: 70px;
-      }
-
-      .brand img {
-        width: 155px;
-      }
-
-      .header-cta {
-        display: none;
+        min-height: 66px;
       }
 
       .nav-toggle {
         display: inline-flex;
+        margin-left: auto;
       }
 
       .primary-nav {
@@ -638,7 +1040,7 @@
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: 0.75rem;
+        padding: 0.7rem;
         border: 1px solid var(--line);
         border-radius: 16px;
         background: #fff;
@@ -650,30 +1052,25 @@
       }
 
       .primary-nav a {
-        padding: 0.7rem 0.8rem;
+        padding: 0.7rem;
         border-radius: 10px;
       }
 
       .primary-nav a:hover {
-        background: var(--mint);
+        background: var(--bg);
       }
     }
 
-    @media (max-width: 560px) {
-      .service-grid {
+    @media (max-width: 620px) {
+      .service-grid,
+      .motion-grid,
+      .gradient-grid,
+      .effect-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero h1 {
-        max-width: none;
-      }
-
-      .praxis-media {
-        grid-template-columns: 1fr;
-      }
-
-      .praxis-media .wide {
-        grid-column: auto;
+      .swatches {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
@@ -693,22 +1090,24 @@
   </style>
 </head>
 <body id="top">
-  <a class="skip-link" href="#leistungen">Zum Inhalt springen</a>
+  <a class="skip-link" href="#flexbox">Skip to the demos</a>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Praxis am St. Anna Platz">
-        <img src="assets/logo.jpg" alt="Praxis am St. Anna Platz" />
+      <a class="brand" href="#top" aria-label="CSS Lab home">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-name">CSS Lab</span>
       </a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav">
-        Menü
+        Menu
       </button>
-      <nav class="primary-nav" id="primaryNav" aria-label="Hauptnavigation">
-        <a href="#leistungen">Leistungen</a>
-        <a href="#praxis">Praxis</a>
-        <a href="#kontakt">Kontakt</a>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="#flexbox">Flexbox</a>
+        <a href="#grid">Grid</a>
+        <a href="#box">Box model</a>
+        <a href="#effects">Effects</a>
+        <a href="#motion">Motion</a>
       </nav>
-      <a class="header-cta" href="tel:+4989293676">089 29 36 76</a>
     </div>
   </header>
 
@@ -716,191 +1115,303 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Zahnarztpraxis · München-Lehel</p>
-          <h1>Ihr Zahnarzt am St. Anna Platz.</h1>
+          <p class="eyebrow">A CSS demonstration page</p>
+          <h1>CSS, hands on.</h1>
           <p class="lead">
-            Wir behandeln mit Ruhe, Präzision und einem Blick für den Menschen —
-            von der Prophylaxe bis zur ästhetischen Zahnheilkunde.
+            Explore layout, color, typography, effects and motion with live examples.
+            Everything here runs in the browser — no frameworks, no images, no build step.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="tel:+4989293676">Termin vereinbaren</a>
-            <a class="btn btn-ghost" href="#leistungen">Leistungen ansehen</a>
+            <a class="btn btn-primary" href="#flexbox">Explore the demos</a>
+            <a class="btn btn-ghost" href="#motion">See motion</a>
           </div>
           <ul class="hero-points">
-            <li>Angstfreie Atmosphäre</li>
-            <li>Digitales Röntgen</li>
-            <li>Persönliche Beratung</li>
+            <li>Interactive controls</li>
+            <li>Responsive by default</li>
+            <li>Reduced-motion friendly</li>
           </ul>
         </div>
-        <div class="hero-media">
-          <img src="assets/praxis.jpg" alt="Praxis am St. Anna Platz" width="782" height="614" />
-          <div class="hero-card">
-            <strong>089 29 36 76</strong>
-            <span>Termine telefonisch</span>
+        <div class="hero-stage" aria-hidden="true">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="glass-card">
+            <p class="glass-kicker">Live CSS</p>
+            <p class="glass-title">Layout &amp; motion</p>
+            <p class="glass-text">Resize the window. The grid reflows, the controls respond, and the animations move.</p>
+            <div class="glass-track"><span></span><span></span><span></span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="leistungen">
+    <section class="section" id="flexbox">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Leistungen</p>
-          <h2>Weitere Leistungen auf einen Blick.</h2>
+          <p class="eyebrow">Flexbox</p>
+          <h2>One axis, many directions.</h2>
           <p>
-            Von der einfachen Prophylaxe bis zur ästhetischen Zahnheilkunde:
-            Wir beraten Sie individuell und schlagen die passende Behandlung vor.
+            Flexbox is for one-dimensional layout. Change the direction, alignment and
+            justification and watch the same items respond.
           </p>
         </div>
 
-        <div class="service-grid">
-          <article class="service">
-            <span class="service__index">01</span>
-            <h3>Ästhetischer Zahnersatz</h3>
-            <p>Füllungen und Kronen, die natürlich aussehen und sich gut anfühlen. Farbe, Form und Funktion werden individuell abgestimmt.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">02</span>
-            <h3>Ästhetischer Frontzahnaufbau</h3>
-            <p>Für ein harmonisches Lächeln: Frontzähne werden aufgebaut und gestaltet, je nach Form, Farbe und Ausgangslage.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">03</span>
-            <h3>Bleaching</h3>
-            <p>Aufhellung der Zähne für ein frischeres Lächeln. Ob zu Hause oder im Behandlungszimmer: Wir beraten Sie passend.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">04</span>
-            <h3>Prophylaxe</h3>
-            <p>Professionelle Zahnreinigung und Pflege, Kontrolle und Beratung für langfristig gesunde Zähne und Zahnfleisch.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">05</span>
-            <h3>Behandlung von Angstpatienten</h3>
-            <p>Wir nehmen uns Zeit, erklären den Verlauf und gehen behutsam vor. Angst darf hier ein Thema sein.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">06</span>
-            <h3>Hypnose</h3>
-            <p>Hypnose als zusätzliche Methode für eine entspanntere Behandlungserfahrung — nach individueller Abstimmung.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">07</span>
-            <h3>Kinesiologie</h3>
-            <p>Kinesiologie als Zusatzmethode in der Behandlung und Beratung; Einsatz und Grenzen werden individuell besprochen.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">08</span>
-            <h3>Naturheilverfahren</h3>
-            <p>Naturheilverfahren als ergänzende Möglichkeit im Behandlungskontext; wir besprechen, was für Sie passt.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">09</span>
-            <h3>Kiefergelenkstherapie</h3>
-            <p>Diagnostik und Therapie bei Beschwerden des Kiefergelenks — mit einer auf Ihren Fall abgestimmten Herangehensweise.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">10</span>
-            <h3>Amalgamsanierung</h3>
-            <p>Sorgfältige Sanierung von Amalgamfüllungen inklusive geeigneter Schutzmaßnahmen; Indikation und Ablauf werden individuell erläutert.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">11</span>
-            <h3>Digitales Röntgen</h3>
-            <p>Digitale Röntgenbilder für eine präzise Diagnose und eine effiziente Behandlung.</p>
-          </article>
-          <article class="service">
-            <span class="service__index">12</span>
-            <h3>Bequeme Ratenzahlung über Abrechnungspartner BfS</h3>
-            <p>Fragen Sie nach der passenden Ratenlösung über unseren Abrechnungspartner BfS.</p>
-          </article>
+        <div class="demo-panel">
+          <div class="toolbar">
+            <div class="control">
+              <span class="control-label">Direction</span>
+              <div class="chip-group" role="group" aria-label="Flex direction">
+                <button class="chip is-active" type="button" data-flex="dir" data-value="row">Row</button>
+                <button class="chip" type="button" data-flex="dir" data-value="column">Column</button>
+              </div>
+            </div>
+            <div class="control">
+              <span class="control-label">Justify</span>
+              <div class="chip-group" role="group" aria-label="Justify content">
+                <button class="chip is-active" type="button" data-flex="justify" data-value="flex-start">Start</button>
+                <button class="chip" type="button" data-flex="justify" data-value="center">Center</button>
+                <button class="chip" type="button" data-flex="justify" data-value="space-between">Space between</button>
+              </div>
+            </div>
+            <div class="control">
+              <span class="control-label">Align</span>
+              <div class="chip-group" role="group" aria-label="Align items">
+                <button class="chip is-active" type="button" data-flex="align" data-value="center">Center</button>
+                <button class="chip" type="button" data-flex="align" data-value="flex-start">Start</button>
+                <button class="chip" type="button" data-flex="align" data-value="flex-end">End</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-stage" id="flexStage" style="--flex-dir: row; --flex-justify: flex-start; --flex-align: center;" aria-label="Flexbox demonstration">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+            <div class="flex-item">4</div>
+          </div>
+
+          <p class="code">display: flex;
+flex-direction: var(--flex-dir, row);
+justify-content: var(--flex-justify, flex-start);
+align-items: var(--flex-align, center);
+gap: 0.85rem;</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="grid">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Grid</p>
+          <h2>Two-dimensional by default.</h2>
+          <p>
+            Grid handles rows and columns together. Switch the column count or let the
+            grid choose its own track sizes with auto-fit.
+          </p>
         </div>
 
-        <p class="fine">
-          Die Behandlung richten wir nach Untersuchung und individueller Situation aus.
-          Eine verbindliche Behandlungsempfehlung erfolgt erst nach der klinischen Beurteilung.
+        <div class="demo-panel">
+          <div class="toolbar">
+            <div class="control">
+              <span class="control-label">Columns</span>
+              <div class="chip-group" role="group" aria-label="Grid columns">
+                <button class="chip" type="button" data-grid="cols" data-value="2">2</button>
+                <button class="chip is-active" type="button" data-grid="cols" data-value="3">3</button>
+                <button class="chip" type="button" data-grid="cols" data-value="4">4</button>
+                <button class="chip" type="button" data-grid="cols" data-value="auto">Auto</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-stage" id="gridStage" data-cols="3" aria-label="Grid demonstration">
+            <div class="grid-item">A</div>
+            <div class="grid-item">B</div>
+            <div class="grid-item">C</div>
+            <div class="grid-item">D</div>
+            <div class="grid-item">E</div>
+            <div class="grid-item">F</div>
+            <div class="grid-item">G</div>
+            <div class="grid-item">H</div>
+          </div>
+
+          <p class="code">display: grid;
+grid-template-columns: repeat(var(--grid-cols, 3), minmax(0, 1fr));
+gap: 0.8rem;</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="box">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Box model</p>
+          <h2>Every box has layers.</h2>
+          <p>
+            Content, padding, border and margin stack outward. The diagram below makes
+            the layers visible instead of leaving them as a surprise.
+          </p>
+        </div>
+
+        <div class="demo-panel">
+          <div class="box-stage">
+            <div class="bm-margin">
+              <div class="bm-border">
+                <div class="bm-padding">
+                  <div class="bm-content">
+                    <strong>Content</strong>
+                    Padding + border + margin
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="legend" aria-label="Box model legend">
+            <span><i style="background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.6);"></i>Margin</span>
+            <span><i style="background: #f2b544;"></i>Border</span>
+            <span><i style="background: #7fb6b0;"></i>Padding</span>
+            <span><i style="background: #e8f2ee; border: 1px solid #102028;"></i>Content</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="style">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Style foundations</p>
+          <h2>Type and color, set deliberately.</h2>
+          <p>
+            A quick look at type scales, spacing and color systems. These are the
+            layers that make a design feel consistent before anyone adds a decoration.
+          </p>
+        </div>
+
+        <div class="style-grid">
+          <div class="type-demo">
+            <p class="type-sample type-sample--display">Aa</p>
+            <p class="type-sample type-sample--body">
+              A readable paragraph keeps a comfortable measure, line height and rhythm.
+              The display size is for headlines; the body size is for reading.
+            </p>
+            <div class="type-meta">
+              <span>Display: clamp(3rem, 8vw, 6rem)</span>
+              <span>Body: 1rem / 1.65</span>
+              <span>Measure: ~34ch</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="swatches" aria-label="Color swatches">
+              <div class="swatch" style="background: var(--brand);">Brand<span>#0D5C63</span></div>
+              <div class="swatch" style="background: var(--accent);">Accent<span>#E4573D</span></div>
+              <div class="swatch" style="background: var(--accent-2); color: #2b2110;">Highlight<span>#F2B544</span></div>
+              <div class="swatch" style="background: var(--violet);">Violet<span>#6B4EA8</span></div>
+            </div>
+            <div class="gradient-grid" aria-label="Gradient examples">
+              <div class="gradient-chip" style="background: linear-gradient(135deg, #0d5c63, #f2b544);"></div>
+              <div class="gradient-chip" style="background: radial-gradient(circle at 30% 30%, #e4573d, #102028 70%);"></div>
+              <div class="gradient-chip" style="background: conic-gradient(#0d5c63, #f2b544, #6b4ea8, #0d5c63);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="effects">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Effects</p>
+          <h2>Styling with a purpose.</h2>
+          <p>
+            Glass, neon and hover lift are ordinary CSS properties combined carefully.
+            Each card responds to the user without needing a plugin.
+          </p>
+        </div>
+
+        <div class="effect-grid">
+          <article class="effect-card effect-card--glass">
+            <p class="eyebrow" style="color: #f2b544;">Glass</p>
+            <h3>Blur &amp; layer</h3>
+            <p>A translucent surface with backdrop-filter, layered over a gradient and a repeating pattern.</p>
+          </article>
+          <article class="effect-card effect-card--neon">
+            <p class="eyebrow" style="color: #00f0ff;">Neon</p>
+            <h3>Glow &amp; contrast</h3>
+            <p>A dark surface, a bright border and layered text-shadows give the heading a soft glow.</p>
+          </article>
+          <article class="effect-card effect-card--lift">
+            <p class="eyebrow">Lift</p>
+            <h3>Hover feedback</h3>
+            <p>A gentle translate and shadow change on hover, with the transition kept short.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="motion">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Motion</p>
+          <h2>Movement with a reason.</h2>
+          <p>
+            Keyframes, easing and iteration count. Pause the motion below to see the
+            same layout without animation.
+          </p>
+        </div>
+
+        <div class="motion-toolbar">
+          <button class="btn btn-ghost" id="motionToggle" type="button" style="color: #fff; border-color: rgba(255,255,255,0.35);">
+            Pause motion
+          </button>
+        </div>
+
+        <div class="motion-grid">
+          <div class="motion-demo">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Spin</p>
+          </div>
+          <div class="motion-demo">
+            <div class="pulse-dot" aria-hidden="true"></div>
+            <p>Pulse</p>
+          </div>
+          <div class="motion-demo">
+            <div class="bounce" aria-hidden="true"></div>
+            <p>Bounce</p>
+          </div>
+          <div class="motion-demo">
+            <div class="gradient-bar" aria-hidden="true"></div>
+            <p>Gradient shift</p>
+          </div>
+        </div>
+
+        <p class="fine" style="color: #b9c7c7;">
+          All animations respect <code>prefers-reduced-motion</code>.
         </p>
       </div>
     </section>
 
-    <section class="section section--alt" id="praxis">
-      <div class="wrap praxis-grid">
-        <div class="praxis-media">
-          <img class="wide" src="assets/praxis.jpg" alt="Praxis am St. Anna Platz" width="782" height="614" />
-          <img class="portrait" src="assets/christian.jpg" alt="Dr. Christian Witzlsperger" width="250" height="280" />
-          <img class="small" src="assets/monika.jpg" alt="Monika, Zahnmedizinische Assistentin" width="170" height="190" />
-        </div>
-        <div class="praxis-copy">
-          <p class="eyebrow">Praxis &amp; Team</p>
-          <h2>Wir sehen den Menschen. Wir sehen Sie.</h2>
-          <p class="lead">
-            In unserer Praxis am St. Anna Platz steht die Behandlung des Menschen im Mittelpunkt.
-            Wir möchten, dass Sie sich wohlfühlen — verstanden werden und wissen, was mit Ihren Zähnen passiert.
-          </p>
+    <section class="section" id="responsive">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Responsive</p>
+          <h2>One grid, many screens.</h2>
           <p>
-            Perfektion in absolut angstfreier Atmosphäre, durchgehend schmerzfreie Behandlung
-            und der Einsatz modernster Technik in einem Wellness-Ambiente: Für uns stehen Sie
-            an oberster Stelle.
-          </p>
-
-          <div class="team">
-            <article>
-              <h3>Dr. Christian Witzlsperger</h3>
-              <p>Zahnarzt · Approbation 2002 · Praxisinhaber seit 2008</p>
-            </article>
-            <article>
-              <h3>Monika</h3>
-              <p>Fortgebildete Zahnmedizinische Assistentin · Schwerpunkt Prophylaxe und Bleaching · seit 2008 in der Praxis</p>
-            </article>
-          </div>
-
-          <p class="fine">
-            „Unsere Patienten schätzen uns sehr, denn sie können sich erlauben, sich immer wieder
-            aufs neue überraschen zu lassen, wie entspannt und angenehm ihr Besuch bei uns ist.“
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="kontakt">
-      <div class="wrap contact-grid">
-        <div>
-          <p class="eyebrow">Kontakt</p>
-          <h2>Termin vereinbaren.</h2>
-          <p class="lead">
-            Rufen Sie uns gerne an oder schreiben Sie uns. Für Termine erreichen Sie uns
-            am besten telefonisch.
-          </p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="tel:+4989293676">089 29 36 76</a>
-            <a class="btn btn-ghost" href="mailto:praxis-witzlsperger@gmx.de">E-Mail schreiben</a>
-          </div>
-          <p class="contact-address">
-            Praxis am St. Anna Platz<br />
-            Christian Witzlsperger<br />
-            St. Anna Straße 11<br />
-            80538 München
-          </p>
-          <p class="fine">
-            Notfälle außerhalb unserer Sprechzeiten: Bitte an den zahnärztlichen Notdienst wenden.
+            The grid uses auto-fit and a minimum track size, so it reflows without
+            media queries. Resize the window to see the columns change.
           </p>
         </div>
 
-        <div class="hours">
-          <h3>Sprechzeiten</h3>
-          <table>
-            <tbody>
-              <tr><th>Montag</th><td>09:00 – 14:00 · 15:00 – 18:00</td></tr>
-              <tr><th>Dienstag</th><td>09:00 – 15:00</td></tr>
-              <tr><th>Mittwoch</th><td>09:00 – 14:00 · 15:00 – 18:00</td></tr>
-              <tr><th>Donnerstag</th><td>09:00 – 15:00</td></tr>
-              <tr><th>Freitag</th><td>nach Vereinbarung</td></tr>
-            </tbody>
-          </table>
-          <p class="fine" style="margin-bottom: 0">
-            <a href="https://www.google.com/maps/search/?api=1&query=St.+Anna+Str+11+80538+M%C3%BCnchen" target="_blank" rel="noopener">Route planen</a>
-          </p>
+        <div class="responsive-grid" aria-label="Responsive grid demonstration">
+          <div class="responsive-item">1</div>
+          <div class="responsive-item">2</div>
+          <div class="responsive-item">3</div>
+          <div class="responsive-item">4</div>
+          <div class="responsive-item">5</div>
+          <div class="responsive-item">6</div>
         </div>
+
+        <p class="fine">
+          The same pattern is used for the service cards and the motion demos on smaller screens.
+        </p>
       </div>
     </section>
   </main>
@@ -908,75 +1419,27 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
-        <div>
-          <img class="brand" src="assets/logo.jpg" alt="Praxis am St. Anna Platz" style="width: 190px; margin-bottom: 1rem;" />
-          <p>Zahnarztpraxis am St. Anna Platz<br />St. Anna Straße 11 · 80538 München</p>
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="CSS Lab home">
+            <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+            <span class="brand-name">CSS Lab</span>
+          </a>
+          <p>A demonstration page for modern CSS. No frameworks, no images, no build step.</p>
         </div>
-        <nav class="footer-links" aria-label="Footer-Navigation">
-          <a href="#leistungen">Leistungen</a>
-          <a href="#praxis">Praxis</a>
-          <a href="#kontakt">Kontakt</a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#flexbox">Flexbox</a>
+          <a href="#grid">Grid</a>
+          <a href="#box">Box model</a>
+          <a href="#motion">Motion</a>
         </nav>
         <div>
-          <p style="margin-bottom: 0.6rem;"><strong style="color: #fff;">Rechtliches</strong></p>
-          <div class="footer-links">
-            <button type="button" data-legal="impressum">Impressum</button>
-            <button type="button" data-legal="datenschutz">Datenschutz</button>
-          </div>
+          <p style="margin: 0 0 0.6rem; color: #fff; font-weight: 700;">Built with</p>
+          <p style="margin: 0; color: #a9bcb8; font-size: 0.9rem;">
+            HTML, CSS and a small amount of JavaScript for the controls.
+          </p>
         </div>
       </div>
-
-      <section class="legal-section" id="impressum" aria-labelledby="impressum-title">
-        <h2 id="impressum-title">Impressum</h2>
-        <p>
-          Verantwortlich für den Inhalt:<br />
-          Christian Witzlsperger<br />
-          St. Anna Straße 11<br />
-          80538 München<br />
-          Telefon: 089 29 36 76<br />
-          Fax: 089 29 04 66 0<br />
-          E-Mail: praxis-witzlsperger@gmx.de
-        </p>
-        <p>Berufsbezeichnung: Zahnarzt<br />Approbation: 2002</p>
-      </section>
-
-      <section class="legal-section" id="datenschutz" aria-labelledby="datenschutz-title">
-        <h2 id="datenschutz-title">Datenschutz</h2>
-        <p>
-          Verantwortlich für die Verarbeitung personenbezogener Daten im Rahmen dieser Website:
-          Christian Witzlsperger, St. Anna Straße 11, 80538 München, Telefon 089 29 36 76,
-          E-Mail praxis-witzlsperger@gmx.de.
-        </p>
-
-        <h3>Hosting</h3>
-        <p>
-          Diese Website wird als statische Website gehostet. Der Hosting-Anbieter verarbeitet
-          beim Zugriff technische Zugriffsdaten wie IP-Adresse, Zeitpunkt der Anfrage, abgerufene
-          Seite und Browser-Informationen, um die Bereitstellung und Sicherheit der Website zu
-          ermöglichen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).
-        </p>
-
-        <h3>Cookies und Tracking</h3>
-        <p>
-          Diese Website setzt keine Cookies und verwendet keine Analyse- oder Marketing-Tracking-Dienste.
-          Es gibt kein Kontaktformular; Kontaktaufnahme erfolgt telefonisch oder per E-Mail.
-        </p>
-
-        <h3>Ihre Rechte</h3>
-        <p>
-          Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
-          Datenübertragbarkeit und Widerspruch sowie die Beschwerde bei der zuständigen Aufsichtsbehörde.
-        </p>
-
-        <p class="fine" style="color: #9fb3b0;">
-          Stand: Dezember 2026. Dieser Text ist ein kurzer Datenschutz-Entwurf und sollte vor
-          Veröffentlichung im jeweiligen Kontext geprüft und ggf. ergänzt werden.
-        </p>
-      </section>
-
-      <p class="copyright">
-        © <span id="year">2026</span> Praxis am St. Anna Platz · München-Lehel
-      </p>
+      <p class="copyright">© <span id="year">2026</span> CSS Lab. All demos run locally in the browser.</p>
     </div>
   </footer>
 
@@ -996,13 +1459,44 @@
       }
     });
 
-    document.querySelectorAll('[data-legal]').forEach((button) => {
+    const flexStage = document.getElementById('flexStage');
+
+    document.querySelectorAll('[data-flex]').forEach((button) => {
       button.addEventListener('click', () => {
-        const target = document.getElementById(button.dataset.legal);
-        if (!target) return;
-        target.classList.add('is-open');
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const group = button.dataset.flex;
+        document.querySelectorAll(`[data-flex="${group}"]`).forEach((item) => {
+          item.classList.toggle('is-active', item === button);
+        });
+
+        if (group === 'dir') {
+          flexStage.style.setProperty('--flex-dir', button.dataset.value);
+        }
+
+        if (group === 'justify') {
+          flexStage.style.setProperty('--flex-justify', button.dataset.value);
+        }
+
+        if (group === 'align') {
+          flexStage.style.setProperty('--flex-align', button.dataset.value);
+        }
       });
+    });
+
+    const gridStage = document.getElementById('gridStage');
+
+    document.querySelectorAll('[data-grid]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-grid]').forEach((item) => {
+          item.classList.toggle('is-active', item === button);
+        });
+        gridStage.dataset.cols = button.dataset.value;
+      });
+    });
+
+    const motionToggle = document.getElementById('motionToggle');
+    motionToggle.addEventListener('click', () => {
+      const paused = document.body.classList.toggle('motion-paused');
+      motionToggle.textContent = paused ? 'Resume motion' : 'Pause motion';
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
