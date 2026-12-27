@@ -109,6 +109,134 @@
       .dot { animation: none; }
       button { transition: none; }
     }
+
+    /* Cyberpunk reveal overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 2vmin;
+      background: radial-gradient(circle at 50% 40%, #101827 0%, #05070d 70%);
+    }
+
+    .overlay.is-open {
+      display: grid;
+    }
+
+    .overlay::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 240, 255, 0.08) 0 1px,
+        transparent 1px 4px
+      );
+      opacity: 0.55;
+      animation: scan 9s linear infinite;
+    }
+
+    @keyframes scan {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(100%); }
+    }
+
+    .frame {
+      position: relative;
+      display: inline-block;
+      padding: 14px;
+      border: 2px solid #00f0ff;
+      border-radius: 10px;
+      background: #000;
+      box-shadow:
+        0 0 18px #00f0ff,
+        0 0 55px rgba(255, 0, 255, 0.45),
+        inset 0 0 30px rgba(0, 240, 255, 0.15);
+      animation: frame-flicker 5s infinite;
+    }
+
+    @keyframes frame-flicker {
+      0%, 100% { filter: brightness(1); }
+      42% { filter: brightness(1.25); }
+      44% { filter: brightness(0.85); }
+      46% { filter: brightness(1.15); }
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border: 2px solid #ff00de;
+      pointer-events: none;
+    }
+
+    .frame::before {
+      top: -11px;
+      left: -11px;
+      border-right: 0;
+      border-bottom: 0;
+      border-radius: 8px 0 0 0;
+    }
+
+    .frame::after {
+      right: -11px;
+      bottom: -11px;
+      border-left: 0;
+      border-top: 0;
+      border-radius: 0 0 8px 0;
+    }
+
+    .frame img {
+      display: block;
+      max-width: 92vw;
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: contrast(1.08) saturate(1.25);
+    }
+
+    .hud {
+      position: absolute;
+      inset: 9px;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      pointer-events: none;
+      font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #00f0ff;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.9);
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      padding: 0.45rem 0.8rem;
+      font: 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #001018;
+      background: #00f0ff;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .close:hover { filter: brightness(1.1); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .overlay::after,
+      .frame { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -125,14 +253,49 @@
     <footer>Static page · one file · made for fun</footer>
   </main>
 
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="frame">
+      <img src="whatsapp.jpg" alt="Photo" />
+      <div class="hud">
+        <span>Signal acquired</span>
+        <span>IMG_20261214</span>
+      </div>
+      <button class="close" id="close" type="button">Close ◉</button>
+    </div>
+  </div>
+
   <script>
     const button = document.getElementById('hello');
     const message = document.getElementById('message');
+    const overlay = document.getElementById('overlay');
+    const close = document.getElementById('close');
     let count = 0;
 
     button.addEventListener('click', () => {
       count += 1;
       message.textContent = `Hello from the second app (${count}).`;
+
+      if (count === 9) {
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    function closeOverlay() {
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      count = 0;
+      message.textContent = 'Press the button if you’re curious.';
+    }
+
+    close.addEventListener('click', closeOverlay);
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) closeOverlay();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeOverlay();
     });
   </script>
 </body>
